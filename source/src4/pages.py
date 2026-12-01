@@ -44,7 +44,7 @@ SERVICES = [
              ('Who owns the website?', 'You do. The code, designs, domain and accounts are in your name.')]},
     {'slug': 'erp-software-development', 'core': 'ERPs, SaaS & dashboards', 'nav': 'ERP & dashboards',
      'title': 'Custom ERP Software Development in India | One Stop Solutions',
-     'desc': 'Custom ERP, SaaS and dashboards built around how your business works: role-based portals, approvals, reports, WhatsApp and payments. Book a free call.',
+     'desc': 'Custom ERP, SaaS and dashboards built around how your business works: role-based portals, approvals, reports, WhatsApp and payments.',
      'h1': 'Custom ERP software and dashboards, built around your business',
      'lead': ('One Stop Solutions builds custom ERP software, SaaS products and dashboards in India. Instead of bending your '
               'business to an off-the-shelf tool, we map how you really work and build one portal for it, with a login for each role.'),
@@ -192,7 +192,18 @@ def foot():
   <div><h2>Services</h2><ul>{svc}</ul></div>
   <div><h2>Work</h2><ul>{work}</ul></div>
   <div><h2>Studio</h2><ul><li><a href="/">Home</a></li><li><a href="/process/">Our process</a></li><li><a href="/#team">Team</a></li><li><a href="/#faq">Questions</a></li><li><a href="https://www.linkedin.com/company/onestop-solutions-studio" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
-</div><p class="pg-wrap pg-foot__legal">© 2026 One Stop Solutions · <a href="tel:{PHONE_TEL}">{PHONE_TXT}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p></footer>
+</div><p class="pg-wrap pg-foot__legal">© 2026 One Stop Solutions · <a href="tel:{PHONE_TEL}">{PHONE_TXT}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p></footer>
+<script>
+/* GA4: contact taps on service and case pages */
+document.addEventListener('click', function (e) {{
+  var a = e.target.closest && e.target.closest('a[href]'); if (!a || typeof gtag !== 'function') return;
+  var h = a.getAttribute('href'), page = location.pathname;
+  if (h.indexOf('https://wa.me/') === 0) gtag('event', 'contact_whatsapp', {{ place: page }});
+  else if (h.indexOf('tel:') === 0) gtag('event', 'contact_call', {{ place: page }});
+  else if (h.indexOf('mailto:') === 0) gtag('event', 'contact_email', {{ place: page }});
+  else if (h.indexOf('/#contact') === 0) gtag('event', 'start_project', {{ place: page }});
+}}, true);
+</script>
 </body>
 </html>
 '''
@@ -278,7 +289,7 @@ def case_page(p, P, featured, logo):
     if len(title) > 65:
         title = f'{p["name"]} case study | One Stop Solutions'
     desc = f'{p["what"]} {c["challenge"]} How One Stop Solutions researched, designed, built and launched it.'
-    if len(desc) > 160:
+    if len(desc) > 150:
         desc = f'{p["what"]} How One Stop Solutions researched, designed, built and launched it.'
     bc_html, bc_ld = crumbs([('Home', '/'), ('Work', '/#work'), (p['name'], None)])
     phone = any(k == 'phone' for _, k in p['imgs'])
@@ -351,6 +362,73 @@ def case_page(p, P, featured, logo):
     return head(title, desc, path, ld, cover if not phone else '/img/og-image.png') + nav(logo) + body + cta('Want something like this?') + foot()
 
 
+# ---------- Privacy and terms: plain words, matching what the site really collects ----------
+UPDATED = '1 December 2026'
+PRIVACY = [
+    ('Who we are', ['One Stop Solutions ("we", "us") is a design and development studio in Andhra Pradesh, India. '
+                    f'This policy covers onestop-solutions.in. Questions go to {EMAIL} or {PHONE_TXT}.']),
+    ('What we collect', ['<b>When you send a project brief</b>: your name, email or phone, company, the kind of project, '
+                         'its stage, when you want to launch and your message. You type all of this yourself.',
+                         '<b>When you browse</b>: Google Analytics (GA4) records pages viewed, device type, rough location '
+                         'and how you arrived. It uses cookies. We do not see who you are from this.',
+                         '<b>To stop spam</b>: your network address is used for up to one hour to limit how many briefs '
+                         'one network can send. It is not stored with your brief.']),
+    ('How we use it', ['To reply to your brief, prepare a plan or quote, and run the project if you hire us.',
+                       'To understand which pages help visitors, so we can improve the site.',
+                       'We do not sell your information, and we do not add you to a mailing list without asking.']),
+    ('Where it is kept', ['Briefs are stored in a database run by Upstash, through our host Vercel. Analytics data is '
+                          'kept by Google. These services may store data outside India. Only our team can read the briefs.']),
+    ('How long we keep it', ['Briefs are kept for as long as we need them to talk with you or deliver your project, '
+                             'and you can ask us to delete yours at any time.']),
+    ('Your choices', ['Ask to see, correct or delete the information you sent us: email ' + EMAIL + '.',
+                      'Block or delete cookies in your browser, or use Google’s opt-out add-on to stop Analytics.',
+                      'We will answer within 30 days.']),
+    ('Other sites', ['Live previews, WhatsApp and links to client sites open services run by others, '
+                     'with their own privacy policies.']),
+    ('Changes', ['If we change this policy, we will update the date at the top of this page.']),
+]
+TERMS = [
+    ('About these terms', ['These terms cover your use of onestop-solutions.in. Work we do for you is covered by a '
+                           'separate proposal or agreement, which wins if the two ever differ.']),
+    ('Using the site', ['You may browse, share links to and read this site. Please do not copy its design, code or '
+                        'content to use as your own, or try to break or overload it.']),
+    ('Our work and client work', ['Projects shown here are shown with permission or are publicly live. Each client owns '
+                                  'their brand, product and content. Our own text, design and code on this site belong to One Stop Solutions.']),
+    ('Quotes and timelines', ['Timelines on this site, such as "4–7 days for a website" and "2–8 weeks for a full product", '
+                              'are typical ranges, not promises. Your proposal sets the real scope, price and dates.']),
+    ('Ownership after a project', ['When a project is paid in full, the code, designs and accounts we made for it are yours, '
+                                   'as your agreement sets out.']),
+    ('Links and previews', ['Live previews and links open other websites. We are not responsible for their content.']),
+    ('No guarantees', ['We keep this site accurate and running, but it is provided as it is. We are not liable for losses '
+                       'from using it, as far as the law allows.']),
+    ('Law', ['These terms follow the laws of India. Courts in Andhra Pradesh handle any dispute.']),
+    ('Contact', [f'Email {EMAIL} or call {PHONE_TXT}.']),
+]
+
+
+def legal_page(kind, logo):
+    is_p = kind == 'privacy'
+    path = '/privacy/' if is_p else '/terms/'
+    name = 'Privacy policy' if is_p else 'Terms of use'
+    title = f'{name} | One Stop Solutions'
+    desc = ('How One Stop Solutions collects, uses and protects the information you share on onestop-solutions.in.' if is_p
+            else 'The terms for using onestop-solutions.in, the website of One Stop Solutions.')
+    bc_html, bc_ld = crumbs([('Home', '/'), (name, None)])
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebPage', '@id': SITE + path, 'url': SITE + path, 'name': title, 'description': desc,
+         'isPartOf': {'@id': SITE + '/#site'}, 'publisher': {'@id': ORG}, 'inLanguage': 'en-IN', 'breadcrumb': bc_ld}]}
+    secs = ''.join(f'<section class="pg-legal__sec"><h2>{e(h)}</h2>' + ''.join(f'<p>{t}</p>' for t in ps) + '</section>'
+                   for h, ps in (PRIVACY if is_p else TERMS))
+    body = f'''<section class="pg-hero"><div class="pg-wrap">
+  {bc_html}
+  <h1>{name}</h1>
+  <p class="pg-sub">Last updated {UPDATED}</p>
+</div></section>
+<section class="pg-sec"><div class="pg-wrap pg-legal">{secs}</div></section>
+'''
+    return head(title, desc, path, ld) + nav(logo) + body + foot()
+
+
 def build_pages(repo, data, logo):
     P, featured = data.get('P', []), data.get('FEATURED', [])
     if not P:
@@ -362,6 +440,8 @@ def build_pages(repo, data, logo):
         p = next(x for x in P if x['id'] == pid)
         if p.get('cs') and pid in CASE_SLUG:
             out.append((f'work/{CASE_SLUG[pid]}/index.html', case_page(p, P, featured, logo)))
+    out.append(('privacy/index.html', legal_page('privacy', logo)))
+    out.append(('terms/index.html', legal_page('terms', logo)))
     for rel, page in out:
         dst = os.path.join(repo, rel)
         os.makedirs(os.path.dirname(dst), exist_ok=True)

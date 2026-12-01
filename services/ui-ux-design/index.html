@@ -97,6 +97,17 @@
   <div><h2>Services</h2><ul><li><a href="/services/website-development/">Websites</a></li><li><a href="/services/erp-software-development/">ERP &amp; dashboards</a></li><li><a href="/services/mobile-app-development/">Mobile apps</a></li><li><a href="/services/ui-ux-design/">UI/UX design</a></li></ul></div>
   <div><h2>Work</h2><ul><li><a href="/work/beere-kesava-erp/">Beere Kesava ERP</a></li><li><a href="/work/ornate-fest-website/">Ornate ’26</a></li><li><a href="/work/aaravi-collectives/">Aaravi Collectives</a></li><li><a href="/work/ngb-fitness-website/">NGB</a></li><li><a href="/work/limitx-app/">LimitX</a></li></ul></div>
   <div><h2>Studio</h2><ul><li><a href="/">Home</a></li><li><a href="/process/">Our process</a></li><li><a href="/#team">Team</a></li><li><a href="/#faq">Questions</a></li><li><a href="https://www.linkedin.com/company/onestop-solutions-studio" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
-</div><p class="pg-wrap pg-foot__legal">© 2026 One Stop Solutions · <a href="tel:+919014952056">+91 90149 52056</a> · <a href="mailto:workwithonestop@gmail.com">workwithonestop@gmail.com</a></p></footer>
+</div><p class="pg-wrap pg-foot__legal">© 2026 One Stop Solutions · <a href="tel:+919014952056">+91 90149 52056</a> · <a href="mailto:workwithonestop@gmail.com">workwithonestop@gmail.com</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p></footer>
+<script>
+/* GA4: contact taps on service and case pages */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]'); if (!a || typeof gtag !== 'function') return;
+  var h = a.getAttribute('href'), page = location.pathname;
+  if (h.indexOf('https://wa.me/') === 0) gtag('event', 'contact_whatsapp', { place: page });
+  else if (h.indexOf('tel:') === 0) gtag('event', 'contact_call', { place: page });
+  else if (h.indexOf('mailto:') === 0) gtag('event', 'contact_email', { place: page });
+  else if (h.indexOf('/#contact') === 0) gtag('event', 'start_project', { place: page });
+}, true);
+</script>
 </body>
 </html>

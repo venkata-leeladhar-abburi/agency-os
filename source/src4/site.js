@@ -1,7 +1,6 @@
 /* ===== One Stop Solutions: agency website ===== */
 const WA = '919014952056';
 const IMG = (k, n, full) => `img/${k}-${n}${full ? '-full' : ''}.webp`;
-const FR = 'https://framerusercontent.com/images/';
 const CREST = '<img class="crest" src="img/logo-bk.webp" alt="Beere Kesava and Brothers logo" loading="lazy">';
 const GLYPH = '<svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-glyph"/></svg>';
 
@@ -194,13 +193,13 @@ const STAGES = [
 ];
 const stageOf = i => (i < 3 ? 0 : i === 3 ? 1 : 2);
 const TEAM = [
-  ['Venkata Leeladhar Abburi', 'Product Designer', 'Founder', 'https://www.linkedin.com/in/venkata-leeladhar-abburi', 'LB3wotBeJ0PdlE3kYB0eQbgqyc.jpeg'],
-  ['Swarna Rajasekhar', 'Full Stack Developer', 'CoFounder', 'https://www.linkedin.com/in/swarna-rajasekhar', 'plQmQGE0KIlyPplVY5sqdJxgo.jpeg'],
-  ['Sk Mayif', 'Full Stack Developer', 'CoFounder', 'https://www.linkedin.com/in/mayif-shaik-57536a318/', 'dGWrbDADO7DUhfazbIzjJZmWF4.png'],
-  ['Chaitanya Alubilli', 'Full Stack Developer', 'CoFounder', 'https://in.linkedin.com/in/chaitanya-alubilli-18a686289', 'rBxB0tSKx3dAoHoY7zdpwgxXiGI.jpeg'],
-  ['M. Aravind', 'Full Stack Developer', 'CoFounder', 'https://in.linkedin.com/in/aravind-m-8a010a344', 'CugNVMPBIXfiK4vRYyV6DVC3C38.jpg']
+  ['Venkata Leeladhar Abburi', 'Product Designer', 'Founder', 'https://www.linkedin.com/in/venkata-leeladhar-abburi', 'img/team-leeladhar.jpg'],
+  ['Swarna Rajasekhar', 'Full Stack Developer', 'CoFounder', 'https://www.linkedin.com/in/swarna-rajasekhar', 'img/team-rajasekhar.jpg'],
+  ['Sk Mayif', 'Full Stack Developer', 'CoFounder', 'https://www.linkedin.com/in/mayif-shaik-57536a318/', 'img/team-mayif.jpg'],
+  ['Chaitanya Alubilli', 'Full Stack Developer', 'CoFounder', 'https://in.linkedin.com/in/chaitanya-alubilli-18a686289', 'img/team-chaitanya.jpg'],
+  ['M. Aravind', 'Full Stack Developer', 'CoFounder', 'https://in.linkedin.com/in/aravind-m-8a010a344', 'img/team-aravind.jpg']
 ];
-const QUOTE = ['They delivered a clean, professional landing page for Timelly faster than expected. The design quality was exactly what we needed to represent our brand.', 'Kartheek Srirama', 'M.D, Vision Triad Technologies', 'AHjHbZTFmQd6KSlMf7CaNtOkUw.png'];
+const QUOTE = ['They delivered a clean, professional landing page for Timelly faster than expected. The design quality was exactly what we needed to represent our brand.', 'Kartheek Srirama', 'M.D, Vision Triad Technologies', 'img/team-kartheek.jpg'];
 const FAQ = [
   ['What does One Stop Solutions do?', 'We design, build and scale digital products. Websites, ERPs, dashboards, SaaS and mobile apps. For startups, institutions and businesses.'],
   ['How long does a project take?', 'A simple website takes 4–7 days. A full product, design and development, takes 2–8 weeks. It depends on scope.'],
@@ -211,8 +210,18 @@ const FAQ = [
 ];
 
 const initials = n => n.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-const face = (n, file) => `<span class="face"><b>${initials(n)}</b><img src="${FR}${file}?scale-down-to=512" alt="" loading="lazy" referrerpolicy="no-referrer" data-remote></span>`;
+const face = (n, file) => `<span class="face"><b>${initials(n)}</b><img src="${file}" alt="${esc(n)}" width="420" height="420" loading="lazy" data-remote></span>`;
 const imgSrc = (p, n) => (typeof n === 'string' ? `img/${n}.webp` : IMG(p.key, n));
+/* Images: real width and height from the build (no layout jumps), and the 640px copy where the slot is small.
+   thumb = true swaps in the small file; otherwise the browser picks between both with srcset. */
+const DIM = typeof IMGDIM !== 'undefined' ? IMGDIM : {};
+const pic = (h, thumb) => h.replace(/<img ([^>]*?)src="(img\/[^"]+)"([^>]*)>/g, (m, pre, src, post) => {
+  if (/\swidth="/.test(m)) return m;
+  const small = src.replace(/\.webp$/, '-sm.webp'), hasSmall = small !== src && DIM[small];
+  const use = hasSmall && thumb ? small : src, d = DIM[use];
+  const set = hasSmall && !thumb ? ` srcset="${small} 640w, ${src} ${DIM[src][0]}w" sizes="(max-width: 991px) 92vw, 50vw"` : '';
+  return `<img ${pre}src="${use}"${set}${d ? ` width="${d[0]}" height="${d[1]}"` : ''}${post}>`;
+});
 const coverKind = p => (p.imgs ? (p.imgs.find(i => i[0] === p.cover) || p.imgs[0])[1] : '');
 const thumbOf = p => (p.key ? (coverKind(p) === 'phone' ? `<span class="thumb-phone"><img src="${imgSrc(p, p.cover)}" alt="${esc(p.name)} app screen" loading="lazy"></span>` : `<img src="${imgSrc(p, p.cover)}" alt="${esc(p.name)} website screen" loading="lazy">`) : p.logo ? `<span class="tile is--logo"><img src="img/logo-${p.logo}.webp" alt="" loading="lazy"></span>` : `<span class="tile"><b>${esc(p.mark || p.name)}</b></span>`);
 const ext = u => (/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '');
@@ -253,16 +262,31 @@ function stage(p) {
 /* ---------- Hero reel and brands ---------- */
 function renderReel() {
   const items = P.filter(p => p.key).map(p => `<button class="reel-card" type="button" data-case="${p.id}" tabindex="-1"><span class="reel-card__img">${thumbOf(p)}</span><span class="reel-card__cap"><b>${esc(p.name)}</b><em>${esc(p.what)}</em></span></button>`).join('');
-  $('#hero-reel').innerHTML = `<div class="marquee__list">${items}</div><div class="marquee__list" aria-hidden="true">${items}</div>`;
+  $('#hero-reel').innerHTML = pic(`<div class="marquee__list">${items}</div><div class="marquee__list" aria-hidden="true">${items}</div>`, true);
   const logos = LOGOS.map(([k, n]) => `<span class="brand"><img src="img/logo-${k}.webp" alt="${esc(n)}" loading="lazy"></span>`).join('');
-  $('#brands').innerHTML = `<div class="marquee__list">${logos}</div><div class="marquee__list" aria-hidden="true">${logos}</div>`;
+  $('#brands').innerHTML = pic(`<div class="marquee__list">${logos}</div><div class="marquee__list" aria-hidden="true">${logos}</div>`);
+}
+
+/* ---------- Analytics: the moments that turn a visitor into a lead ---------- */
+const track = (name, params = {}) => { try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (e) { /* analytics must never break the page */ } };
+function initTracking() {
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const h = a.getAttribute('href');
+    if (/^https:\/\/wa\.me\//.test(h)) track('contact_whatsapp', { place: a.closest('section,footer,header')?.id || '' });
+    else if (h.startsWith('tel:')) track('contact_call', { place: a.closest('section,footer,header')?.id || '' });
+    else if (h.startsWith('mailto:')) track('contact_email', { place: a.closest('section,footer,header')?.id || '' });
+    else if (h.startsWith('/services/')) track('view_service', { service: h.split('/')[2] });
+    else if (h.startsWith('/work/')) track('view_case_page', { project: h.split('/')[2] });
+  }, { capture: true });
 }
 
 /* ---------- Featured work ---------- */
 function renderCases() {
-  $('#cases').innerHTML = FEATURED.map((id, i) => {
+  $('#cases').innerHTML = pic(FEATURED.map((id, i) => {
     const p = byId(id);
-    const thumbs = p.imgs.length > 1 ? `<div class="case__thumbs" role="group" aria-label="${esc(p.name)} screens">${p.imgs.slice(0, 6).map(([n, k], j) => `<button type="button" class="case__thumb${j === 0 ? ' is--on' : ''}" data-swap="${id}" data-n="${n}" data-k="${k}" aria-label="Screen ${j + 1}"><img src="${imgSrc(p, n)}" alt="" loading="lazy"></button>`).join('')}</div>` : '';
+    const thumbs = p.imgs.length > 1 ? pic(`<div class="case__thumbs" role="group" aria-label="${esc(p.name)} screens">${p.imgs.slice(0, 6).map(([n, k], j) => `<button type="button" class="case__thumb${j === 0 ? ' is--on' : ''}" data-swap="${id}" data-n="${n}" data-k="${k}" aria-label="Screen ${j + 1}"><img src="${imgSrc(p, n)}" alt="" loading="lazy"></button>`).join('')}</div>`, true) : '';
     return `<article class="case${i % 2 ? ' is--flip' : ''}" data-id="${id}">
       <div class="case__visual"><button class="case__stage${p.studio ? ' is--studio' : ''}" type="button" data-case="${id}" aria-label="Open the ${esc(p.name)} case study" id="stage-${id}">${p.studio ? studio(p) : `<span class="case__inner">${stage(p)}</span>`}</button>${thumbs}</div>
       <div class="case__text">
@@ -271,19 +295,19 @@ function renderCases() {
         <p class="case__what">${esc(p.what)}</p>
         <p class="p-m case__desc">${esc(p.desc)}</p>
         <ul class="pills">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-        ${CASE_URL[id] ? `<a class="link-arrow case__page" href="${CASE_URL[id]}">Read the full case study <svg viewBox="0 0 12 12" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>` : ''}
+        ${CASE_URL[id] ? `<a class="link-arrow case__page" href="${CASE_URL[id]}">Read the ${esc(p.name)} case study <svg viewBox="0 0 12 12" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>` : ''}
         <div class="btn-row">
           <button class="btn" type="button" data-theme="ink" data-case="${id}"><span class="btn__label">View case study</span></button>
           ${p.live ? `<button class="btn" type="button" data-theme="volt" data-shape="round" data-live="${id}"><span class="btn__label">Live preview</span><svg class="btn__icon" viewBox="0 0 12 12" aria-hidden="true"><use href="#i-play"/></svg></button>` : '<span class="case__soon">Launching soon</span>'}
         </div>
       </div></article>`;
-  }).join('');
-  $('#allband-thumbs').innerHTML = P.filter(p => p.key && !FEATURED.includes(p.id)).slice(0, 5).map(p => `<span>${thumbOf(p)}</span>`).join('');
+  }).join(''));
+  $('#allband-thumbs').innerHTML = pic(P.filter(p => p.key && !FEATURED.includes(p.id)).slice(0, 5).map(p => `<span>${thumbOf(p)}</span>`).join(''), true);
 }
 function swapScreen(b) {
   const p = byId(b.dataset.swap), raw = b.dataset.n, n = /^\d+$/.test(raw) ? +raw : raw;
-  if (p.studio) $('#stage-' + p.id + (b.dataset.k === 'phone' ? ' .is--c' : '') + ' .studio__screen').innerHTML = screenOf(p, n, b.dataset.k);
-  else $('#stage-' + p.id + ' .case__inner').innerHTML = b.dataset.k === 'phone' ? stage(p) : shot(p, n, b.dataset.k);
+  if (p.studio) $('#stage-' + p.id + (b.dataset.k === 'phone' ? ' .is--c' : '') + ' .studio__screen').innerHTML = pic(screenOf(p, n, b.dataset.k));
+  else $('#stage-' + p.id + ' .case__inner').innerHTML = pic(b.dataset.k === 'phone' ? stage(p) : shot(p, n, b.dataset.k));
   $$(`[data-swap="${p.id}"]`).forEach(x => x.classList.toggle('is--on', x === b));
 }
 
@@ -327,6 +351,7 @@ function caseHTML(p) {
     <div class="pm__nav"><button class="btn" type="button" data-theme="bone" data-case="${prev.id}"><span class="btn__label">← ${esc(prev.name)}</span></button><button class="btn" type="button" data-theme="volt" data-case="${next.id}"><span class="btn__label">${esc(next.name)} →</span></button></div></div>`;
 }
 function openCase(id, trigger) {
+  track('view_case_study', { project: id });
   const p = byId(id);
   if (!p || !p.key) { if (p && p.live) openLive(id, trigger); return; }
   const body = $('#case-body');
@@ -342,10 +367,10 @@ function openCase(id, trigger) {
 let apCat = 'all';
 function renderAll() {
   $('#ap-cats').innerHTML = CATS.map(([k, l]) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="${k === apCat}">${l} <span class="tnum">${k === 'all' ? P.length : P.filter(p => p.cat === k).length}</span></button>`).join('');
-  $('#ap-grid').innerHTML = P.filter(p => apCat === 'all' || p.cat === apCat).map(p => `<article class="ap__card">
+  $('#ap-grid').innerHTML = pic(P.filter(p => apCat === 'all' || p.cat === apCat).map(p => `<article class="ap__card">
     <button class="ap__img" type="button" ${p.key ? `data-case="${p.id}"` : p.live ? `data-live="${p.id}"` : 'disabled'} aria-label="${esc(p.name)}">${thumbOf(p)}</button>
     <div class="ap__body"><div><h3 class="h-xs">${esc(p.name)}</h3><p class="p-s">${esc(p.what)}</p></div>
-    <div class="ap__acts">${p.live ? `<button type="button" class="ap__btn is--live" data-live="${p.id}">Live preview</button>` : ''}${p.key ? `<button type="button" class="ap__btn" data-case="${p.id}">${p.cs ? 'Case study' : 'Screens'}</button>` : ''}${p.links.slice(0, 1).map(([l, u]) => `<a class="ap__btn" href="${u}"${ext(u)}>${esc(l)} ↗</a>`).join('')}${!p.live && !p.key && !p.links.length ? '<span class="ap__btn is--muted">Design · on request</span>' : ''}</div></div></article>`).join('');
+    <div class="ap__acts">${p.live ? `<button type="button" class="ap__btn is--live" data-live="${p.id}">Live preview</button>` : ''}${p.key ? `<button type="button" class="ap__btn" data-case="${p.id}">${p.cs ? 'Case study' : 'Screens'}</button>` : ''}${p.links.slice(0, 1).map(([l, u]) => `<a class="ap__btn" href="${u}"${ext(u)}>${esc(l)} ↗</a>`).join('')}${!p.live && !p.key && !p.links.length ? '<span class="ap__btn is--muted">Design · on request</span>' : ''}</div></div></article>`).join(''), true);
 }
 
 /* ---------- Live preview: fills the window on every screen ---------- */
@@ -364,6 +389,7 @@ function sizeLive() {
   $('#lv-frame').classList.toggle('is--phone', lvMode === 'phone' && sw > 560);
 }
 function openLive(id, trigger) {
+  track('live_preview', { project: id });
   const p = byId(id);
   if (!p || !p.live) return;
   lvMode = isMobile() ? 'phone' : 'desk';
@@ -385,10 +411,10 @@ function initLive() {
 
 /* ---------- Services, resources, products ---------- */
 function renderServices() {
-  $('#core').innerHTML = CORE.map(c => `<article class="svc"><div class="svc__img${c.phone ? ' is--phone' : ''}"><img src="${c.img}" alt="${esc(c.name)} by One Stop Solutions: ${esc(c.work)}" loading="lazy"></div>
+  $('#core').innerHTML = pic(CORE.map(c => `<article class="svc"><div class="svc__img${c.phone ? ' is--phone' : ''}"><img src="${c.img}" alt="${esc(c.name)} by One Stop Solutions: ${esc(c.work)}" loading="lazy"></div>
     <div class="svc__body"><div class="svc__head"><span class="svc__n tnum">${c.n}</span><h3 class="h-s"><a class="svc__link" href="${c.page}">${esc(c.name)}</a></h3></div><p class="p-m svc__line">${esc(c.line)}</p>
     <ul class="ticks">${c.inc.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-    <div class="svc__foot"><span class="svc__work">Seen in ${esc(c.work)}</span><a class="link-arrow" href="${c.page}">Learn more <svg viewBox="0 0 12 12" aria-hidden="true"><use href="#i-arrow-r"/></svg></a><a class="link-arrow" href="#contact" data-need="${esc(c.need)}">Start this project <svg viewBox="0 0 12 12" aria-hidden="true"><use href="#i-arrow-r"/></svg></a></div></div></article>`).join('');
+    <div class="svc__foot"><span class="svc__work">Seen in ${esc(c.work)}</span><a class="link-arrow" href="${c.page}">More on ${esc(c.name)} <svg viewBox="0 0 12 12" aria-hidden="true"><use href="#i-arrow-r"/></svg></a><a class="link-arrow" href="#contact" data-need="${esc(c.need)}">Start this project <svg viewBox="0 0 12 12" aria-hidden="true"><use href="#i-arrow-r"/></svg></a></div></div></article>`).join(''));
   $('#also').innerHTML = ALSO.map(([t, l], i) => `<div class="also__item"><span class="eyebrow tnum">${pad(i + 1)}</span><b>${esc(t)}</b><span>${esc(l)}</span></div>`).join('');
   $('#res').innerHTML = RES.map((r, i) => `<a class="res${i === 1 ? ' is--hot' : ''}" href="${r.href}"><span class="res__view">${DG[r.dg]()}</span><span class="res__body"><span class="eyebrow">${esc(r.tag)}</span><b class="h-s">${esc(r.name)}</b><span class="res__line">${esc(r.line)}</span><span class="res__cta">${esc(r.cta)} <svg viewBox="0 0 12 12" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></span></a>`).join('');
   $('#prods').innerHTML = PRODS.map(x => {
@@ -682,6 +708,7 @@ async function sendBrief(form) {
     if (!ok) msg = (await r.json().catch(() => ({}))).error || '';
   } catch (e) { msg = ''; }
   sending = false; form.classList.remove('is--sending');
+  if (ok) track('generate_lead', { method: 'brief', service: brief.what ? String(brief.what).slice(0, 80) : '' });
   if (!ok) {
     err.innerHTML = `${esc(msg || 'We couldn’t send your brief just now.')} <a href="https://wa.me/${WA}?text=${encodeURIComponent(waText())}" target="_blank" rel="noopener">Send it on WhatsApp instead →</a>`;
     return;
@@ -890,6 +917,7 @@ safe('phases', initPhaseSlider);
 safe('brief', initBrief);
 safe('leads', initLeads);
 safe('copy', initCopy);
+safe('track', initTracking);
 safe('cursor', () => initCursor('.case__stage, .ap__img:not([disabled]), .reel-card'));
 safe('hero', initHero);
 safe('depth', initDepth);

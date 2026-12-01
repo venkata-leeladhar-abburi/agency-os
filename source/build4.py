@@ -12,8 +12,8 @@ FONTS = ('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600'
 FAV = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' "
        "fill='%23111'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23ff5a1f' stroke-width='7'/%3E%3C/svg%3E")
 TITLE = 'Website, App & ERP Development in India | One Stop Solutions'
-DESC = ('One Stop Solutions designs and builds websites, ERPs, dashboards and mobile apps for growing '
-        'businesses. A studio in Andhra Pradesh, India. Book a free call.')
+DESC = ('Websites, ERPs, dashboards and mobile apps for growing businesses, designed and built by '
+        'One Stop Solutions in Andhra Pradesh, India.')
 SITE = 'https://www.onestop-solutions.in/'
 OG_IMG = SITE + 'img/og-image.png'
 PHONE = '+91-90149-52056'
@@ -113,6 +113,21 @@ def write_sitemap(paths):
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
     print(f'  sitemap: {len(paths)} urls')
 
+def image_sizes():
+    """{'img/x.webp': [w, h]} for every site image, read with macOS sips (empty if sips is missing)."""
+    import glob, shutil, subprocess
+    files = sorted(f for f in glob.glob(os.path.join(REPO, 'img', '*')) if f.rsplit('.', 1)[-1] in ('webp', 'jpg', 'png'))
+    if not files or not shutil.which('sips'):
+        print('  ! sips not found: images get no width/height'); return {}
+    out = subprocess.run(['sips', '-g', 'pixelWidth', '-g', 'pixelHeight', *files], capture_output=True, text=True).stdout
+    dims, cur, w = {}, None, None
+    for line in out.splitlines():
+        if not line.startswith(' '): cur = 'img/' + os.path.basename(line.strip()); continue
+        k, v = line.split(':'); v = int(v)
+        if k.strip() == 'pixelWidth': w = v
+        else: dims[cur] = [w, v]
+    return dims
+
 def build():
     logo = read(HERE, 'logo_path.txt').strip()
     sprite = read(HERE, 'src2', 'sprite.html').replace('__LOGO_PATH__', logo).strip()
@@ -122,6 +137,7 @@ def build():
     body = read(HERE, 'src4', 'site.html').replace('__SPRITE__', sprite).strip()
     data = {'phases': [{k: v for k, v in p.items() if k != 'team'} for p in CT.PHASES]}
     js = ("(() => {\n'use strict';\nconst C = " + json.dumps(data, ensure_ascii=False) + ';\n'
+          + 'const IMGDIM = ' + json.dumps(image_sizes(), separators=(',', ':')) + ';\n'
           + read(HERE, 'src2', 'core.js').strip() + '\n\n' + read(HERE, 'src4', 'site.js').strip() + '\n})();')
     body, data_js = prerender(body, js)
     for label, chunk in (('css', css), ('body', body), ('js', js)):
@@ -129,7 +145,8 @@ def build():
         assert not re.search(r'clienter|password', chunk, re.I), 'forbidden word in ' + label
         assert not re.search(r'\b(claude-[a-z0-9-]+|opus|sonnet)\b', chunk, re.I), 'model name in ' + label
     assert '</script' not in js.lower()
-    tags = '\n'.join(f'<script src="{u}"></script>' for u in SCRIPTS)
+    # defer: the libraries download without blocking the first paint, then run in order before our code
+    tags = '\n'.join(f'<script src="{u}" defer></script>' for u in SCRIPTS)
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -179,7 +196,9 @@ def build():
 
 {tags}
 <script>
+document.addEventListener('DOMContentLoaded', function () {{
 {js}
+}});
 </script>
 </body>
 </html>

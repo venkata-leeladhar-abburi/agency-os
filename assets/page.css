@@ -145,3 +145,9 @@ a.pg-card:hover{transform:translateY(-3px)}
 /* Floating panels keep a gutter on every screen */
 .pg-nav__in,.pg-show .pg-wrap,.pg-cta__in{width:calc(100% - 2.5rem)}
 @media (max-width:760px){.pg-nav__in,.pg-show .pg-wrap,.pg-cta__in{width:calc(100% - 1.5rem);margin-inline:auto}}
+/* Privacy and terms */
+.pg-legal{max-width:46rem}
+.pg-legal__sec{display:grid;gap:.6rem}
+.pg-legal__sec + .pg-legal__sec{margin-top:1.75rem}
+.pg-legal h2{font-size:1.35rem;letter-spacing:-.03em}
+.pg-legal p{color:var(--c-graphite)}

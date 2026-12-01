@@ -259,7 +259,7 @@
 
 /* ===== Proof ===== */
 .quote{display:grid;gap:1.5rem;padding:2.5rem;border-radius:var(--r-xl);background:var(--c-volt);color:var(--c-ink)}
-.quote__stars{font-size:1.25rem;letter-spacing:.2em}
+.quote__stars{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(17,17,17,.7)}
 .quote blockquote{max-width:58rem;font-size:2.5rem}
 .quote__by{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
 .quote__by > span:not(.face){display:grid}
@@ -734,7 +734,7 @@
 .pmap__row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.1rem;align-items:start}
 .pmap__cal{position:relative;padding-top:1rem}
 .pmap__months{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:2.3rem;border-radius:.5rem;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(242,242,242,.1)}
-.pmap__months span{display:flex;align-items:flex-end;padding:0 0 .3rem .4rem;border-left:1px solid rgba(242,242,242,.08);font-family:var(--font-mono);font-size:.5625rem;text-transform:uppercase;color:var(--c-steel)}
+.pmap__months span{display:flex;align-items:flex-end;padding:0 0 .3rem .4rem;border-left:1px solid rgba(242,242,242,.08);font-family:var(--font-mono);font-size:.5625rem;text-transform:uppercase;color:rgba(17,17,17,.7)}
 .pmap__months span:first-child{border-left:0}
 .pmap__today{position:absolute;top:.15rem;height:3.15rem;width:0;border-left:1.5px dashed var(--c-concrete);z-index:1}
 .pmap__today b{position:absolute;left:.25rem;top:-.2rem;font-family:var(--font-mono);font-size:.5625rem;font-weight:400;text-transform:uppercase;color:var(--c-concrete);white-space:nowrap}
@@ -759,7 +759,7 @@
 .pmap__tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid rgba(242,242,242,.16);border-radius:.6rem;overflow:hidden}
 .pmap__tb div{display:grid;gap:.2rem;min-width:0;padding:.5rem .65rem;border-left:1px solid rgba(242,242,242,.16)}
 .pmap__tb div:first-child{border-left:0}
-.pmap__tb dt{font-family:var(--font-mono);font-size:.5625rem;letter-spacing:.06em;text-transform:uppercase;color:var(--c-steel)}
+.pmap__tb dt{font-family:var(--font-mono);font-size:.5625rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(17,17,17,.7)}
 .pmap__tb dd{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8125rem;font-weight:500;color:var(--c-concrete)}
 .pmap__tb dd.is--empty{color:var(--c-graphite)}
 .pmap.is--sent #pmap-tb-3{color:var(--c-live)}
@@ -787,7 +787,7 @@
 .chat__steps li.is--done{color:var(--c-graphite)}
 .chat__steps li.is--done i::after{transform:scaleX(1)}
 .chat__log{flex:1;min-height:0;display:flex;flex-direction:column;gap:.55rem;padding:1.25rem;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-.chat__day{align-self:center;padding:.2rem .75rem;border-radius:var(--r-pill);background:rgba(17,17,17,.06);font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.04em;text-transform:uppercase;color:var(--c-steel)}
+.chat__day{align-self:center;padding:.2rem .75rem;border-radius:var(--r-pill);background:rgba(17,17,17,.06);font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.04em;text-transform:uppercase;color:rgba(17,17,17,.7)}
 .msg{max-width:min(85%,30rem);padding:.75rem 1rem;border-radius:1.15rem;font-size:1rem;line-height:1.4;overflow-wrap:anywhere;animation:msg-in .45s var(--ease-out) backwards}
 .msg.is--bot,.msg.is--typing{align-self:flex-start;background:var(--c-white);border-bottom-left-radius:.35rem;box-shadow:0 1px 0 var(--c-line);transform-origin:left bottom}
 .msg.is--me{align-self:flex-end;background:var(--c-ink);color:var(--c-concrete);border-bottom-right-radius:.35rem;white-space:pre-line;transform-origin:right bottom}
@@ -844,3 +844,14 @@
 .svc__link{color:inherit;text-decoration:none}
 .svc__link:hover{color:var(--c-volt)}
 .case__page{font-weight:500}
+/* Images carry width and height from the build; let CSS keep their shape */
+img{height:auto}
+/* Contrast: keep small labels and big numerals readable (WCAG AA) */
+.case__n{color:#868686}
+.prod__body .eyebrow{color:var(--c-smoke)}
+.stg .eyebrow{color:var(--c-graphite)}
+.stg[aria-pressed="true"] .eyebrow{color:var(--c-smoke)}
+.sd__num{color:#9a3412}
+.oh__links .eyebrow,.contact__list .eyebrow{color:var(--c-smoke)}
+.stg__n{color:#868686}
+.chat__steps li{color:var(--c-steel)}
