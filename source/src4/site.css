@@ -87,6 +87,51 @@
 @media (max-width:991px){.case,.case.is--flip{grid-template-columns:minmax(0,1fr)}.case.is--flip .case__visual{order:0}.cases{gap:3.5rem}.work__head{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:767px){.case__stage{padding:1rem;border-radius:var(--r-l)}.case__n{font-size:3.5rem}}
 
+/* Studio mockup: a slim display on an aluminium stand, on a podium, under soft light.
+   Sizes are in cqw so the whole set scales with the card. Colours come from each project. */
+.case__stage.is--studio{display:block;padding:0;container-type:inline-size;background:linear-gradient(180deg,var(--st-a) 0%,var(--st-b) 46%,var(--st-c) 78%,var(--st-d) 100%)}
+.case__stage.is--studio::before{z-index:0;background:radial-gradient(60% 45% at 50% 34%,var(--st-glow),transparent 72%)}
+.case__stage.is--studio::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.case[data-id="bk"]{--st-a:#22070f;--st-b:#5a1729;--st-c:#c79b86;--st-d:#f4ece0;--st-glow:rgba(226,190,116,.28);--pod-a:#fbf6ee;--pod-b:#e6d9c6;--pod-c:#b9a68c}
+.case[data-id="ornate"]{--st-a:#02030a;--st-b:#0c1a3e;--st-c:#4f7fa8;--st-d:#e6eef5;--st-glow:rgba(80,200,255,.24);--pod-a:#f6f9fb;--pod-b:#d6dee7;--pod-c:#9fadbc}
+.case[data-id="aaravi"]{--st-a:#140803;--st-b:#4d2410;--st-c:#c9935b;--st-d:#f5e9d4;--st-glow:rgba(230,170,90,.3);--pod-a:#fbf3e6;--pod-b:#e6d1b3;--pod-c:#b8966d}
+.case[data-id="ngb"]{--st-a:#0a0a0a;--st-b:#232a0e;--st-c:#a9ba3c;--st-d:#eff4d8;--st-glow:rgba(205,225,80,.26);--pod-a:#f8f9f3;--pod-b:#dde0cf;--pod-c:#a7ab95}
+.case[data-id="limitx"]{--st-a:#25211c;--st-b:#5f5444;--st-c:#cdbfa6;--st-d:#f5f0e7;--st-glow:rgba(255,230,190,.28);--pod-a:#fdfaf5;--pod-b:#e7ddcd;--pod-c:#b6a88f}
+.studio{position:absolute;inset:0;z-index:1}
+.studio__light{position:absolute;left:50%;top:-20cqw;width:70cqw;height:70cqw;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,220,.16),transparent);filter:blur(2cqw)}
+.studio__label{position:absolute;left:5cqw;top:4.2cqw;font-size:clamp(1rem,2.9cqw,1.75rem);font-weight:500;letter-spacing:-.035em;line-height:1;color:#fff;text-align:left}
+.studio__set{position:absolute;inset:0;z-index:2;display:block}
+/* Podium: an elliptical top face over a shaded cylinder that runs off the bottom of the card */
+.studio__podium{position:absolute;left:11cqw;right:11cqw;top:55cqw;height:40cqw}
+.studio__podium::after{content:"";position:absolute;inset:6cqw 0 0;background:linear-gradient(90deg,var(--pod-c) 0%,var(--pod-b) 14%,var(--pod-a) 46%,var(--pod-a) 58%,var(--pod-b) 86%,var(--pod-c) 100%)}
+.studio__podium::before{content:"";position:absolute;inset:0 0 auto;z-index:1;height:12cqw;border-radius:50%;background:radial-gradient(70% 90% at 50% 40%,#fff 0%,var(--pod-a) 45%,var(--pod-b) 100%);box-shadow:inset 0 -.25cqw .4cqw rgba(255,255,255,.7),0 .35cqw .6cqw -.2cqw rgba(0,0,0,.18)}
+.studio__shadow{position:absolute;z-index:2;left:50%;top:3.4cqw;width:36cqw;height:4.4cqw;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(40,20,10,.38),rgba(40,20,10,.12) 60%,transparent);transition:width .8s var(--ease-out),opacity .8s}
+/* Display */
+.studio__display{position:absolute;z-index:3;left:50%;top:9.5cqw;width:64cqw;translate:-50% 0;transition:transform .8s var(--ease-out)}
+.studio__bezel{position:relative;z-index:2;display:block;padding:.75cqw;border-radius:1.5cqw;background:linear-gradient(180deg,#1b1b1d,#0a0a0b);box-shadow:0 0 0 .14cqw #2c2c2f,0 0 0 .3cqw #9a9ca1,0 2.4cqw 4cqw -1.6cqw rgba(0,0,0,.6)}
+.studio__screen{position:relative;display:block;aspect-ratio:16/9;border-radius:.6cqw;overflow:hidden;background:#111;container-type:size}
+.studio__screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,0) 38%)}
+.studio__screen img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.studio__screen img[src$="bk-dash.webp"]{object-position:left top}
+.studio__screen img.is--tall{height:auto;object-fit:initial;transition:transform 7s cubic-bezier(.45,0,.3,1)}
+.studio__neck{position:absolute;z-index:1;left:50%;top:calc(100% - 3cqw);width:12.5cqw;height:16.5cqw;translate:-50% 0;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);background:linear-gradient(90deg,#8d9096 0%,#d9dbdf 22%,#f2f3f5 48%,#c9cbd0 74%,#80838a 100%)}
+.studio__neck::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.14))}
+.studio__foot{position:absolute;z-index:1;left:50%;top:calc(100% + 13cqw);width:22cqw;height:1cqw;translate:-50% 0;border-radius:.3cqw .3cqw .5cqw .5cqw;background:linear-gradient(180deg,#f4f5f7,#b4b7bc 70%,#8c8f95);box-shadow:0 .5cqw .8cqw -.2cqw rgba(30,15,5,.35)}
+/* Phones standing on the podium: one in front, two angled behind */
+.studio__set.is--phones .studio__shadow{width:56cqw;top:3cqw;height:5cqw}
+.studio__phone{position:absolute;z-index:3;left:50%;display:block;padding:.65cqw;border-radius:3.6cqw;background:linear-gradient(180deg,#1b1b1d,#0a0a0b);box-shadow:0 0 0 .14cqw #2c2c2f,0 0 0 .3cqw #a3a5aa,0 2cqw 3.2cqw -1.4cqw rgba(0,0,0,.55);transition:transform .8s var(--ease-out)}
+.studio__phone .studio__screen{aspect-ratio:9/20;border-radius:3cqw}
+.studio__phone .studio__screen::before{content:"";position:absolute;z-index:2;left:50%;top:1.1cqw;width:5.4cqw;height:1.5cqw;translate:-50% 0;border-radius:1cqw;background:#050505}
+.studio__phone.is--c{z-index:4;top:13cqw;width:21.5cqw;translate:-50% 0}
+.studio__phone.is--l,.studio__phone.is--r{top:18cqw;width:18.6cqw}
+.studio__phone.is--l{translate:-138% 0;transform:perspective(80cqw) rotateY(16deg)}
+.studio__phone.is--r{translate:38% 0;transform:perspective(80cqw) rotateY(-16deg)}
+.case__stage.is--studio:hover .studio__phone.is--c{transform:translateY(-.8cqw)}
+.case__stage.is--studio:hover .studio__display{transform:translateY(-.6cqw)}
+.case__stage.is--studio:hover .studio__shadow{width:30cqw;opacity:.85}
+.case__stage.is--studio:hover .studio__screen img.is--tall{transform:translateY(calc(-100% + 100cqh))}
+@media (prefers-reduced-motion:reduce){.studio__display,.studio__phone,.studio__shadow,.studio__screen img.is--tall{transition:none}}
+
 /* Browser frame and phones with real screens */
 .frame{display:flex;flex-direction:column;width:100%;border-radius:.7rem;overflow:hidden;background:#fff;box-shadow:0 1.5rem 3rem -1rem rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);transition:transform .8s var(--ease-out)}
 .frame__bar{display:flex;align-items:center;gap:.3rem;height:1.6rem;padding-inline:.65rem;background:#1c1c1c;color:#9a9a9a;flex:none}

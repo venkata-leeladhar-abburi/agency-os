@@ -11,7 +11,7 @@ const GLYPH = '<svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-glyph"/
 const P = [
   { id: 'bk', name: 'Beere Kesava ERP', what: 'An ERP for a silk saree business in Dharmavaram.',
     desc: 'Beere Kesava & Brothers Silks has made handloom silk sarees since 1999. Their whole business, from buying yarn to selling sarees, now runs in one portal.',
-    cat: 'product', key: 'bk', cover: 'bk-dash', imgs: [['bk-dash', 'wide'], [2, 'tall'], [3, 'tall'], [4, 'tall']], url: 'erp.beere-kesava-and-brothers.org',
+    cat: 'product', key: 'bk', studio: true, cover: 'bk-dash', imgs: [['bk-dash', 'wide'], [2, 'tall'], [3, 'tall'], [4, 'tall']], url: 'erp.beere-kesava-and-brothers.org',
     live: 'https://erp.beere-kesava-and-brothers.org/', liveName: 'Beere Kesava ERP',
     links: [['Live ERP', 'https://erp.beere-kesava-and-brothers.org/'], ['Pitch deck', 'beere-kesava/'], ['Design', 'https://beera-keshava-and-brothers-silks.figma.site/']],
     tags: ['ERP', '6 role portals', 'Live'], client: 'Beere Kesava & Brothers Silks', platform: 'Web app · 6 role portals', scope: 'Research, UX/UI, full-stack build, launch',
@@ -28,7 +28,7 @@ const P = [
       result: ['Every step from yarn to sale is tracked in one place.', 'Each role sees only what it needs.'] } },
   { id: 'ornate', name: 'Ornate ’26', what: 'A space-themed website and event system for a college fest.',
     desc: 'Ornate is the annual fest of RGUKT Ongole. Students explore events like missions in space, and organisers run the fest from one dashboard.',
-    cat: 'web', key: 'ornate', cover: 4, imgs: [[4, 'desk'], [1, 'desk'], [5, 'desk'], [2, 'tall'], [3, 'tall'], ['core-1', 'desk'], ['core-3', 'desk'], ['core-4', 'desk'], ['core-5', 'desk']], url: 'ornate-one.vercel.app',
+    cat: 'web', key: 'ornate', studio: true, cover: 4, imgs: [[4, 'desk'], [1, 'desk'], [5, 'desk'], [2, 'tall'], [3, 'tall'], ['core-1', 'desk'], ['core-3', 'desk'], ['core-4', 'desk'], ['core-5', 'desk']], url: 'ornate-one.vercel.app',
     live: 'https://ornate-one.vercel.app/', liveName: 'Ornate ’26',
     links: [['Visit the site', 'https://ornate-one.vercel.app/'], ['Event system design', 'https://ornate-ems.figma.site/']],
     tags: ['Fest website', 'Event system', 'Gamified'], client: 'RGUKT Ongole', platform: 'Website + admin system', scope: 'UX/UI, gamification, web build',
@@ -45,7 +45,7 @@ const P = [
       result: ['It looked and felt like a product launch.', 'Strong buzz across the student community.'] } },
   { id: 'aaravi', name: 'Aaravi Collectives', what: 'A brand website for a luxury silk saree label.',
     desc: 'Aaravi Collectives is a new silk saree brand. The site tells its heritage story in cinematic scenes and builds a waitlist before launch.',
-    cat: 'web', key: 'aaravi', cover: 4, imgs: [[4, 'desk'], [1, 'desk'], [2, 'desk'], [3, 'desk'], [5, 'desk'], [6, 'desk']], url: 'aaravi-collectives.vercel.app',
+    cat: 'web', key: 'aaravi', studio: true, cover: 4, imgs: [[4, 'desk'], [1, 'desk'], [2, 'desk'], [3, 'desk'], [5, 'desk'], [6, 'desk']], url: 'aaravi-collectives.vercel.app',
     live: 'https://aaravi-collectives.vercel.app/', liveName: 'Aaravi Collectives', links: [['View live', 'https://aaravi-collectives.vercel.app/']], tags: ['Brand website', 'Storytelling', 'Waitlist'], client: 'Aaravi Collectives', platform: 'Brand website', scope: 'Brand story, UX/UI, web build',
     cs: { challenge: 'A new label has to earn trust before its first sale.',
       competitor: ['Saree sites: product grids with little story.', 'A luxury feel is rare online.', 'The gap: heritage, told like cinema.'],
@@ -60,7 +60,7 @@ const P = [
       result: ['A brand world that sells the story before the saree.'] } },
   { id: 'ngb', name: 'NGB · Nawin Golden Boy', what: 'A website for a fitness coaching brand.',
     desc: 'NGB coaches people to get fit. The site shows the training programs and turns visitors into sign-ups, in a bold black-and-lime look.',
-    cat: 'web', key: 'ngb', cover: 1, imgs: [[1, 'desk'], [2, 'desk'], [3, 'desk']], url: 'fitness-platform-ngb.vercel.app',
+    cat: 'web', key: 'ngb', studio: true, cover: 1, imgs: [[1, 'desk'], [2, 'desk'], [3, 'desk']], url: 'fitness-platform-ngb.vercel.app',
     live: 'https://fitness-platform-ngb.vercel.app/', liveName: 'NGB',
     links: [['View live', 'https://fitness-platform-ngb.vercel.app/']], tags: ['Fitness', 'Coaching', 'Live'], client: 'NGB · Nawin Golden Boy', platform: 'Website', scope: 'UX/UI, web build',
     cs: { challenge: 'Coaching sells on trust and energy. The site had to feel like the gym.',
@@ -76,7 +76,7 @@ const P = [
       result: ['A site that feels like the gym, and asks people to join.'] } },
   { id: 'limitx', name: 'LimitX', what: 'A mobile app for paying tuition fees.',
     desc: 'Students pay fees in seconds and find tutors. Designed and built in Flutter for Android and iOS.',
-    cat: 'app', key: 'limitx', cover: 1, imgs: [[1, 'phone'], [2, 'phone'], [3, 'phone'], [4, 'phone']], url: 'timelly.in/limitx',
+    cat: 'app', key: 'limitx', studio: true, cover: 1, imgs: [[1, 'phone'], [2, 'phone'], [3, 'phone'], [4, 'phone']], url: 'timelly.in/limitx',
     live: 'https://timelly.in/limitx', liveName: 'LimitX',
     links: [['View live', 'https://timelly.in/limitx']], tags: ['Mobile app', 'Fintech', 'Flutter'], client: 'LimitX', platform: 'Mobile app · Android & iOS', scope: 'UX/UI, Flutter app',
     cs: { challenge: 'Paying fees is slow, stressful and full of paper.',
@@ -224,6 +224,24 @@ function shot(p, n, kind, url) {
   const tall = kind === 'tall';
   return `<span class="frame${tall ? ' is--tall' : kind === 'wide' ? ' is--wide' : ''}"><span class="frame__bar"><i></i><i></i><i></i><em>${esc(url || p.url || '')}</em></span><span class="frame__view"><img src="${tall ? IMG(p.key, n, true) : src}" alt="${esc(p.name)} screen" loading="lazy"></span></span>`;
 }
+/* Studio mockup: a display on a stand, on a podium, over the brand's own colours */
+function screenOf(p, n, kind) {
+  const tall = kind === 'tall';
+  return `<img class="${tall ? 'is--tall' : ''}" src="${tall ? IMG(p.key, n, true) : imgSrc(p, n)}" alt="${esc(p.name)} screen" loading="lazy">`;
+}
+function studio(p) {
+  const [n, kind] = p.imgs.find(i => i[0] === p.cover) || p.imgs[0];
+  const back = `<span class="studio" aria-hidden="true"><span class="studio__light"></span><span class="studio__label">${esc(p.name)}</span></span>`;
+  if (kind === 'phone') {
+    /* Apps: three phones stand on the podium, the cover screen in front */
+    const rest = p.imgs.filter(i => i[0] !== n).slice(0, 2).map(i => i[0]);
+    const ph = (m, cls) => `<span class="studio__phone ${cls}"><span class="studio__screen">${screenOf(p, m, 'phone')}</span></span>`;
+    return `${back}<span class="case__inner studio__set is--phones"><span class="studio__podium"><i class="studio__shadow"></i></span>
+    ${rest[0] != null ? ph(rest[0], 'is--l') : ''}${rest[1] != null ? ph(rest[1], 'is--r') : ''}${ph(n, 'is--c')}</span>`;
+  }
+  return `${back}<span class="case__inner studio__set"><span class="studio__podium"><i class="studio__shadow"></i></span>
+    <span class="studio__display"><span class="studio__neck"></span><span class="studio__foot"></span><span class="studio__bezel"><span class="studio__screen">${screenOf(p, n, kind)}</span></span></span></span>`;
+}
 function stage(p) {
   const phones = p.imgs.filter(i => i[1] === 'phone');
   if (phones.length) return `<span class="phones n-${Math.min(phones.length, 3)}">${phones.slice(0, 3).map(([n]) => shot(p, n, 'phone')).join('')}</span>`;
@@ -245,7 +263,7 @@ function renderCases() {
     const p = byId(id);
     const thumbs = p.imgs.length > 1 ? `<div class="case__thumbs" role="group" aria-label="${esc(p.name)} screens">${p.imgs.slice(0, 6).map(([n, k], j) => `<button type="button" class="case__thumb${j === 0 ? ' is--on' : ''}" data-swap="${id}" data-n="${n}" data-k="${k}" aria-label="Screen ${j + 1}"><img src="${imgSrc(p, n)}" alt="" loading="lazy"></button>`).join('')}</div>` : '';
     return `<article class="case${i % 2 ? ' is--flip' : ''}" data-id="${id}">
-      <div class="case__visual"><button class="case__stage" type="button" data-case="${id}" aria-label="Open the ${esc(p.name)} case study" id="stage-${id}"><span class="case__inner">${stage(p)}</span></button>${thumbs}</div>
+      <div class="case__visual"><button class="case__stage${p.studio ? ' is--studio' : ''}" type="button" data-case="${id}" aria-label="Open the ${esc(p.name)} case study" id="stage-${id}">${p.studio ? studio(p) : `<span class="case__inner">${stage(p)}</span>`}</button>${thumbs}</div>
       <div class="case__text">
         <span class="case__n tnum">${pad(i + 1)}</span>
         <h3 class="h-l">${esc(p.name)}</h3>
@@ -262,7 +280,8 @@ function renderCases() {
 }
 function swapScreen(b) {
   const p = byId(b.dataset.swap), raw = b.dataset.n, n = /^\d+$/.test(raw) ? +raw : raw;
-  $('#stage-' + p.id + ' .case__inner').innerHTML = b.dataset.k === 'phone' ? stage(p) : shot(p, n, b.dataset.k);
+  if (p.studio) $('#stage-' + p.id + (b.dataset.k === 'phone' ? ' .is--c' : '') + ' .studio__screen').innerHTML = screenOf(p, n, b.dataset.k);
+  else $('#stage-' + p.id + ' .case__inner').innerHTML = b.dataset.k === 'phone' ? stage(p) : shot(p, n, b.dataset.k);
   $$(`[data-swap="${p.id}"]`).forEach(x => x.classList.toggle('is--on', x === b));
 }
 
@@ -851,7 +870,7 @@ function initDepth() {
     });
     el.addEventListener('pointerleave', () => { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
   });
-  if (hasG && window.ScrollTrigger) $$('.case__inner').forEach(el => gsap.fromTo(el, { yPercent: 7 }, { yPercent: -7, ease: 'none', scrollTrigger: { trigger: el.closest('.case'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+  if (hasG && window.ScrollTrigger) $$('.case__inner').forEach(el => { const d = el.classList.contains('studio__set') ? 2.5 : 7; gsap.fromTo(el, { yPercent: d }, { yPercent: -d, ease: 'none', scrollTrigger: { trigger: el.closest('.case'), start: 'top bottom', end: 'bottom top', scrub: true } }); });
 }
 
 /* ---------- Boot ---------- */
