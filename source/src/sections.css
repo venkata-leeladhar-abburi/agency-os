@@ -81,7 +81,7 @@
 .about-card__ring text{font-family:var(--font-mono);font-size:12.4px;letter-spacing:.27em;fill:var(--c-white)}
 .about-card__glyph{position:absolute;left:50%;top:50%;width:5rem;height:5rem;margin:-2.5rem 0 0 -2.5rem;color:var(--c-volt);transition:rotate 1.2s var(--ease-out)}
 .about-card:hover .about-card__glyph{rotate:90deg}
-.about-card__dots{inset:-2.5rem;width:calc(100% + 5rem);height:calc(100% + 5rem);color:rgba(255,255,255,.35)}
+.about-card__dots{inset:-2.5rem;width:calc(100% + 5rem);height:calc(100% + 5rem);max-width:none;color:rgba(255,255,255,.35)}
 .about-card__controls{position:relative;z-index:2}
 .live{height:100%}
 .live__frame{position:relative;display:grid;place-items:center;height:100%;min-height:31rem;padding:4.5rem 6rem;border-radius:16rem;background:var(--c-obsidian);color:var(--c-concrete);overflow:hidden;touch-action:pan-y}

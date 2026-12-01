@@ -108,15 +108,16 @@ const P = [
   { id: 'police', name: 'Police dashboard', what: 'Dashboard design for SatyaSai District Police.', cat: 'design', mark: 'Dashboard', links: [], tags: ['Design'] }
 ];
 const FEATURED = ['bk', 'ornate', 'aaravi', 'ngb', 'limitx'];
+const CASE_URL = { bk: '/work/beere-kesava-erp/', ornate: '/work/ornate-fest-website/', aaravi: '/work/aaravi-collectives/', ngb: '/work/ngb-fitness-website/', limitx: '/work/limitx-app/' };
 const byId = id => P.find(p => p.id === id);
 const CATS = [['all', 'All'], ['web', 'Websites'], ['product', 'ERPs & products'], ['app', 'Apps'], ['design', 'Design & decks']];
 const LOGOS = [['timelly', 'Timelly'], ['bk', 'Beere Kesava Silks'], ['biglogic', 'BigLogic.ai'], ['sanskrithi', 'Sanskrithi Group of Institutions'], ['sapiences2p', 'Sapience S2P'], ['ngb', 'NGB'], ['bookaholic', 'Bookaholic'], ['talentscore', 'Talent Score'], ['shraddha', 'Shraddha'], ['onlyusmedia', 'Only Us Media']];
 
 const CORE = [
-  { n: '01', name: 'UI/UX & product design', line: 'Screens your users understand. Research first.', inc: ['User research', 'Clickable prototypes', 'Design systems'], img: IMG('scampus', 2), work: 'S-Campus · Ornate Core', need: 'UI/UX design' },
-  { n: '02', name: 'Websites', line: 'Fast, story-led websites that win leads.', inc: ['Brand and story', 'Framer or custom code', 'SEO-ready pages'], img: IMG('aaravi', 4), work: 'Aaravi · NGB · Lumora', need: 'Website' },
-  { n: '03', name: 'ERPs, SaaS & dashboards', line: 'Run your whole business from one portal.', inc: ['Role-based portals', 'Reports and approvals', 'WhatsApp and payments'], img: 'img/bk-dash.webp', work: 'Beere Kesava · S-Campus', need: 'ERP or dashboard' },
-  { n: '04', name: 'Mobile apps', line: 'One Flutter codebase. Android and iOS.', inc: ['Flutter apps', 'Payments and logins', 'App store launch'], img: IMG('limitx', 1), phone: true, work: 'LimitX · Billing app', need: 'Mobile app' }
+  { n: '01', name: 'UI/UX & product design', page: '/services/ui-ux-design/', line: 'Screens your users understand. Research first.', inc: ['User research', 'Clickable prototypes', 'Design systems'], img: IMG('scampus', 2), work: 'S-Campus · Ornate Core', need: 'UI/UX design' },
+  { n: '02', name: 'Websites', page: '/services/website-development/', line: 'Fast, story-led websites that win leads.', inc: ['Brand and story', 'Framer or custom code', 'SEO-ready pages'], img: IMG('aaravi', 4), work: 'Aaravi · NGB · Lumora', need: 'Website' },
+  { n: '03', name: 'ERPs, SaaS & dashboards', page: '/services/erp-software-development/', line: 'Run your whole business from one portal.', inc: ['Role-based portals', 'Reports and approvals', 'WhatsApp and payments'], img: 'img/bk-dash.webp', work: 'Beere Kesava · S-Campus', need: 'ERP or dashboard' },
+  { n: '04', name: 'Mobile apps', page: '/services/mobile-app-development/', line: 'One Flutter codebase. Android and iOS.', inc: ['Flutter apps', 'Payments and logins', 'App store launch'], img: IMG('limitx', 1), phone: true, work: 'LimitX · Billing app', need: 'Mobile app' }
 ];
 const ALSO = [['Research & strategy', 'Know the market before you build.'], ['Brand & pitch decks', 'Identity, decks and booklets.'], ['Automation & AI agents', 'n8n flows, WhatsApp and voice agents.'], ['SEO & Meta ads', 'Get found. Get customers.'], ['Hosting & care', 'Domains, uptime, backups, fixes.'], ['Scale & new features', 'Grow the product you already have.']];
 
@@ -270,6 +271,7 @@ function renderCases() {
         <p class="case__what">${esc(p.what)}</p>
         <p class="p-m case__desc">${esc(p.desc)}</p>
         <ul class="pills">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        ${CASE_URL[id] ? `<a class="link-arrow case__page" href="${CASE_URL[id]}">Read the full case study <svg viewBox="0 0 12 12" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>` : ''}
         <div class="btn-row">
           <button class="btn" type="button" data-theme="ink" data-case="${id}"><span class="btn__label">View case study</span></button>
           ${p.live ? `<button class="btn" type="button" data-theme="volt" data-shape="round" data-live="${id}"><span class="btn__label">Live preview</span><svg class="btn__icon" viewBox="0 0 12 12" aria-hidden="true"><use href="#i-play"/></svg></button>` : '<span class="case__soon">Launching soon</span>'}
@@ -384,9 +386,9 @@ function initLive() {
 /* ---------- Services, resources, products ---------- */
 function renderServices() {
   $('#core').innerHTML = CORE.map(c => `<article class="svc"><div class="svc__img${c.phone ? ' is--phone' : ''}"><img src="${c.img}" alt="${esc(c.name)} by One Stop Solutions: ${esc(c.work)}" loading="lazy"></div>
-    <div class="svc__body"><div class="svc__head"><span class="svc__n tnum">${c.n}</span><h3 class="h-s">${esc(c.name)}</h3></div><p class="p-m svc__line">${esc(c.line)}</p>
+    <div class="svc__body"><div class="svc__head"><span class="svc__n tnum">${c.n}</span><h3 class="h-s"><a class="svc__link" href="${c.page}">${esc(c.name)}</a></h3></div><p class="p-m svc__line">${esc(c.line)}</p>
     <ul class="ticks">${c.inc.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-    <div class="svc__foot"><span class="svc__work">Seen in ${esc(c.work)}</span><a class="link-arrow" href="#contact" data-need="${esc(c.need)}">Start this project <svg viewBox="0 0 12 12" aria-hidden="true"><use href="#i-arrow-r"/></svg></a></div></div></article>`).join('');
+    <div class="svc__foot"><span class="svc__work">Seen in ${esc(c.work)}</span><a class="link-arrow" href="${c.page}">Learn more <svg viewBox="0 0 12 12" aria-hidden="true"><use href="#i-arrow-r"/></svg></a><a class="link-arrow" href="#contact" data-need="${esc(c.need)}">Start this project <svg viewBox="0 0 12 12" aria-hidden="true"><use href="#i-arrow-r"/></svg></a></div></div></article>`).join('');
   $('#also').innerHTML = ALSO.map(([t, l], i) => `<div class="also__item"><span class="eyebrow tnum">${pad(i + 1)}</span><b>${esc(t)}</b><span>${esc(l)}</span></div>`).join('');
   $('#res').innerHTML = RES.map((r, i) => `<a class="res${i === 1 ? ' is--hot' : ''}" href="${r.href}"><span class="res__view">${DG[r.dg]()}</span><span class="res__body"><span class="eyebrow">${esc(r.tag)}</span><b class="h-s">${esc(r.name)}</b><span class="res__line">${esc(r.line)}</span><span class="res__cta">${esc(r.cta)} <svg viewBox="0 0 12 12" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></span></a>`).join('');
   $('#prods').innerHTML = PRODS.map(x => {
@@ -472,7 +474,8 @@ function renderPeople() {
   $('#quote-text').textContent = '“' + QUOTE[0] + '”';
   $('#quote-name').textContent = QUOTE[1];
   $('#quote-role').textContent = QUOTE[2];
-  $('[data-face]').outerHTML = face(QUOTE[1], QUOTE[3]);
+  const slot = $('[data-face]');
+  if (slot) slot.outerHTML = face(QUOTE[1], QUOTE[3]);  // already filled when the page was pre-rendered
   $('#crew').innerHTML = TEAM.map(([n, r, t, li, f], i) => `<article class="mate${i === 0 ? ' is--lead' : ''}"><span class="mate__photo">${face(n, f)}</span><div class="mate__body"><span class="tag" data-theme="${i ? 'glass' : 'volt'}" data-shape="round">#${esc(t)}</span><h3 class="h-xs">${esc(n)}</h3><p class="p-s">${esc(r)}</p><a class="mate__in" href="${li}" target="_blank" rel="noopener" aria-label="${esc(n)} on LinkedIn">in</a></div></article>`).join('');
   $('#faq-list').innerHTML = FAQ.map(([q, a], i) => `<details class="qa"${i === 0 ? ' open' : ''}><summary><span class="tnum">${pad(i + 1)}</span><b>${esc(q)}</b><i aria-hidden="true"></i></summary><p>${esc(a)}</p></details>`).join('');
   $$('[data-count-all]').forEach(e => { e.textContent = String(P.length); });

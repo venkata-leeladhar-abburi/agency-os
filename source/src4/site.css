@@ -29,6 +29,7 @@
 .oh__sub{display:flex;align-items:center;gap:1rem;font-size:2.75rem;letter-spacing:-.045em;font-weight:500}
 .oh__sub span{width:3.5rem;height:2px;background:var(--c-volt)}
 .oh__desc{display:grid;gap:1.5rem}
+.oh__h1{margin:0;font-size:clamp(1.65rem,2.7vw,2.4rem);line-height:1.08;letter-spacing:-.045em;font-weight:500;color:var(--c-concrete);max-width:34rem;text-wrap:balance}
 .oh__desc .p-l{color:var(--c-smoke);max-width:36rem}
 .oh__desc b{color:var(--c-concrete);font-weight:500}
 .oh__reel{margin-top:4.5rem;padding-bottom:2.5rem;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -839,3 +840,7 @@
 @media (max-width:991px){.pmap__orbit{min-height:17rem}}
 @media (max-width:767px){.pmap__orbit{min-height:18rem}.pmap__core{width:6rem;height:6rem}.pmap__node{display:flex;flex-direction:column;align-items:center;gap:.3rem;max-width:5.75rem;padding:0;background:none;box-shadow:none;color:var(--c-concrete);white-space:normal;text-align:center}.pmap__node b{font-size:.6875rem;line-height:1.15}.pmap__node small{display:none}.pmap__node svg{border-radius:50%;padding:.55rem;background:var(--c-concrete);color:var(--c-ink);box-shadow:0 .4rem .8rem -.3rem rgba(0,0,0,.6)}.pmap__node.is--ghost{color:var(--c-steel)}.pmap__row{grid-template-columns:minmax(0,1fr)}.pmap__tb{grid-template-columns:repeat(2,minmax(0,1fr))}.pmap__tb div:nth-child(3){border-left:0}.pmap__tb div:nth-child(n+3){border-top:1px solid rgba(242,242,242,.16)}}
 @media (max-width:767px){.contact{border-radius:var(--r-l) var(--r-l) 0 0}.contact__head{margin-bottom:1.75rem}.chat{height:auto;border-radius:var(--r-l)}.chat__log{flex:none;height:22rem}.chat__top,.chat__steps,.chat__log,.chat__dock{padding-inline:1rem}.chat__fields{grid-template-columns:minmax(0,1fr)}.chat__f input,.chat__ta{font-size:16px}.pmap{padding:1.1rem;border-radius:var(--r-l)}.pmap__core{width:7rem;height:7rem}.contact__list{grid-template-columns:minmax(0,1fr)}}
+/* Links from the home page to the service and case-study pages */
+.svc__link{color:inherit;text-decoration:none}
+.svc__link:hover{color:var(--c-volt)}
+.case__page{font-weight:500}
