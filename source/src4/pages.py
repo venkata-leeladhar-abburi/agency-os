@@ -10,6 +10,8 @@ SITE = 'https://www.onestop-solutions.in'
 PHONE_TXT, PHONE_TEL, WA = '+91 90149 52056', '+919014952056', '919014952056'
 EMAIL = 'workwithonestop@gmail.com'
 ORG = SITE + '/#org'
+# Self-hosted fonts (assets/fonts/), inlined so no font stylesheet blocks the first paint
+FONT_CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'fonts', 'fonts.css'), encoding='utf-8').read()
 FONTS = ('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600'
          '&family=Geist+Mono:wght@400;500&display=swap')
 GA = '''<script async src="https://www.googletagmanager.com/gtag/js?id=G-HW0ZNGX66F"></script>
@@ -141,9 +143,8 @@ def head(title, desc, path, ld, image='/img/og-image.png'):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS}">
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>{FONT_CSS}</style>
 <link rel="stylesheet" href="/assets/page.css">
 </head>
 <body>

@@ -213,12 +213,13 @@ const initials = n => n.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).sl
 const face = (n, file) => `<span class="face"><b>${initials(n)}</b><img src="${file}" alt="${esc(n)}" width="420" height="420" loading="lazy" data-remote></span>`;
 const imgSrc = (p, n) => (typeof n === 'string' ? `img/${n}.webp` : IMG(p.key, n));
 /* Images: real width and height from the build (no layout jumps), and the 640px copy where the slot is small.
-   thumb = true swaps in the small file; otherwise the browser picks between both with srcset. */
+   thumb = true swaps in the 640px file, 'xs' the 320px one (tiny strips); otherwise the browser picks with srcset. */
 const DIM = typeof IMGDIM !== 'undefined' ? IMGDIM : {};
 const pic = (h, thumb) => h.replace(/<img ([^>]*?)src="(img\/[^"]+)"([^>]*)>/g, (m, pre, src, post) => {
   if (/\swidth="/.test(m)) return m;
   const small = src.replace(/\.webp$/, '-sm.webp'), hasSmall = small !== src && DIM[small];
-  const use = hasSmall && thumb ? small : src, d = DIM[use];
+  const xs = src.replace(/\.webp$/, '-xs.webp');
+  const use = thumb === 'xs' && xs !== src && DIM[xs] ? xs : hasSmall && thumb ? small : src, d = DIM[use];
   const set = hasSmall && !thumb ? ` srcset="${small} 640w, ${src} ${DIM[src][0]}w" sizes="(max-width: 767px) 88vw, (max-width: 991px) 60vw, 40vw"` : '';
   return `<img ${pre}src="${use}"${set}${d ? ` width="${d[0]}" height="${d[1]}"` : ''}${post}>`;
 });
@@ -286,7 +287,7 @@ function initTracking() {
 function renderCases() {
   $('#cases').innerHTML = pic(FEATURED.map((id, i) => {
     const p = byId(id);
-    const thumbs = p.imgs.length > 1 ? pic(`<div class="case__thumbs" role="group" aria-label="${esc(p.name)} screens">${p.imgs.slice(0, 6).map(([n, k], j) => `<button type="button" class="case__thumb${j === 0 ? ' is--on' : ''}" data-swap="${id}" data-n="${n}" data-k="${k}" aria-label="Screen ${j + 1}"><img src="${imgSrc(p, n)}" alt="" loading="lazy"></button>`).join('')}</div>`, true) : '';
+    const thumbs = p.imgs.length > 1 ? pic(`<div class="case__thumbs" role="group" aria-label="${esc(p.name)} screens">${p.imgs.slice(0, 6).map(([n, k], j) => `<button type="button" class="case__thumb${j === 0 ? ' is--on' : ''}" data-swap="${id}" data-n="${n}" data-k="${k}" aria-label="Screen ${j + 1}"><img src="${imgSrc(p, n)}" alt="" loading="lazy"></button>`).join('')}</div>`, 'xs') : '';
     return `<article class="case${i % 2 ? ' is--flip' : ''}" data-id="${id}">
       <div class="case__visual"><button class="case__stage${p.studio ? ' is--studio' : ''}" type="button" data-case="${id}" aria-label="Open the ${esc(p.name)} case study" id="stage-${id}">${p.studio ? studio(p) : `<span class="case__inner">${stage(p)}</span>`}</button>${thumbs}</div>
       <div class="case__text">

@@ -860,3 +860,5 @@ img{height:auto}
 .res.is--hot .res__body .eyebrow{opacity:1}
 .sd__lane.is--kb h4{color:var(--c-white)}
 .quote__by small{opacity:1}
+/* The big "Start a project" marquee word: a deeper orange so it reads on the light page */
+.bigmq span:nth-child(3){color:#d9430c}

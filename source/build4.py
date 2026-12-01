@@ -15,6 +15,8 @@ TITLE = 'Website, App & ERP Development in India | One Stop Solutions'
 DESC = ('Websites, ERPs, dashboards and mobile apps for growing businesses, designed and built by '
         'One Stop Solutions in Andhra Pradesh, India.')
 SITE = 'https://www.onestop-solutions.in/'
+# Self-hosted fonts (assets/fonts/), inlined so no font stylesheet blocks the first paint
+FONT_CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'fonts', 'fonts.css'), encoding='utf-8').read()
 OG_IMG = SITE + 'img/og-image.png'
 PHONE = '+91-90149-52056'
 EMAIL = 'workwithonestop@gmail.com'
@@ -184,9 +186,8 @@ def build():
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">{json.dumps(make_ld(data_js), ensure_ascii=False)}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS}">
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>{FONT_CSS}</style>
 <style>
 {css}
 </style>
