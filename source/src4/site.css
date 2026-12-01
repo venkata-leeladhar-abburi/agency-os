@@ -855,3 +855,8 @@ img{height:auto}
 .oh__links .eyebrow,.contact__list .eyebrow{color:var(--c-smoke)}
 .stg__n{color:#868686}
 .chat__steps li{color:var(--c-steel)}
+/* Contrast on the orange and dark-orange cards: solid colours, no see-through text */
+.sd__lane.is--get h4,.quote__stars,.res.is--hot .eyebrow{color:var(--c-ink);opacity:1}
+.res.is--hot .res__body .eyebrow{opacity:1}
+.sd__lane.is--kb h4{color:var(--c-white)}
+.quote__by small{opacity:1}

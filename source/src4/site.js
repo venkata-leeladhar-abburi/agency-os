@@ -219,7 +219,7 @@ const pic = (h, thumb) => h.replace(/<img ([^>]*?)src="(img\/[^"]+)"([^>]*)>/g, 
   if (/\swidth="/.test(m)) return m;
   const small = src.replace(/\.webp$/, '-sm.webp'), hasSmall = small !== src && DIM[small];
   const use = hasSmall && thumb ? small : src, d = DIM[use];
-  const set = hasSmall && !thumb ? ` srcset="${small} 640w, ${src} ${DIM[src][0]}w" sizes="(max-width: 991px) 92vw, 50vw"` : '';
+  const set = hasSmall && !thumb ? ` srcset="${small} 640w, ${src} ${DIM[src][0]}w" sizes="(max-width: 767px) 88vw, (max-width: 991px) 60vw, 40vw"` : '';
   return `<img ${pre}src="${use}"${set}${d ? ` width="${d[0]}" height="${d[1]}"` : ''}${post}>`;
 });
 const coverKind = p => (p.imgs ? (p.imgs.find(i => i[0] === p.cover) || p.imgs[0])[1] : '');
@@ -421,7 +421,7 @@ function renderServices() {
     const live = byId(x.p).live;
     return `<article class="prod"><div class="prod__view">${DG[x.dg]()}<span class="tag" data-theme="${x.status === 'Live' ? 'volt' : 'white'}" data-shape="round">${x.status}</span></div>
     <div class="prod__body"><p class="eyebrow">${esc(x.from)}</p><h3 class="h-s">${esc(x.name)}</h3><p class="p-s">${esc(x.line)}</p>
-    <div class="prod__acts">${x.deck ? `<a class="btn" data-theme="volt" href="${x.deck}"><span class="btn__label">Open pitch deck</span>${arrow}</a>` : ''}${live ? `<button class="btn" type="button" data-theme="${x.deck ? 'glass' : 'volt'}" data-shape="round" data-live="${x.p}"><span class="btn__label">${x.deck ? 'Preview' : 'Preview the design'}</span></button>` : ''}</div>
+    <div class="prod__acts">${x.deck ? `<a class="btn" data-theme="volt" href="${x.deck}"><span class="btn__label">Open the ${esc(x.name)} deck</span>${arrow}</a>` : ''}${live ? `<button class="btn" type="button" data-theme="${x.deck ? 'glass' : 'volt'}" data-shape="round" data-live="${x.p}"><span class="btn__label">${x.deck ? 'Preview' : 'Preview the design'}</span></button>` : ''}</div>
     <a class="link-arrow is--light" href="#contact" data-need="Something like your products" data-product="${esc(x.name)}">Build something like this <svg viewBox="0 0 12 12" aria-hidden="true"><use href="#i-arrow-r"/></svg></a></div></article>`;
   }).join('');
 }
